@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Focus Mode — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="YouTube Focus Mode icon" class="brand-icon" />
+        <div>
+          <h1>YouTube Focus Mode Settings</h1>
+          <p>Choose what gets hidden while Study Mode is turned on.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="save-badge" id="save-badge" aria-live="polite">Saved</span>
+      </div>
+    </header>
+
+    <section class="card status-banner" id="status-banner">
+      <div>
+        <strong id="study-state-title">Study Mode is currently Off</strong>
+        <p class="muted" id="study-state-desc">
+          Changes apply immediately to all YouTube tabs whenever Study Mode is active.
+        </p>
+      </div>
+      <label class="switch" aria-label="Toggle Study Mode">
+        <input type="checkbox" id="opt-study-mode" />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">What Gets Hidden</h2>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Hide YouTube Shorts</div>
+          <div class="setting-desc">
+            Hides Shorts shelves, Shorts search results, the sidebar Shorts link, channel Shorts tabs, and blocks /shorts/ pages.
+          </div>
+        </div>
+        <label class="switch" aria-label="Hide YouTube Shorts">
+          <input type="checkbox" data-setting="hideShorts" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Hide Home Feed</div>
+          <div class="setting-desc">
+            Replaces the algorithmic YouTube Home feed with a calm Focus card so you can use the search bar intentionally.
+          </div>
+        </div>
+        <label class="switch" aria-label="Hide Home Feed">
+          <input type="checkbox" data-setting="hideHomeFeed" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Hide Suggested Videos</div>
+          <div class="setting-desc">
+            Hides the "Up Next" and related video sidebar while watching, while keeping lecture playlists and chapters usable.
+          </div>
+        </div>
+        <label class="switch" aria-label="Hide Suggested Videos">
+          <input type="checkbox" data-setting="hideSuggested" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Hide Video End-Screen Cards</div>
+          <div class="setting-desc">
+            Hides clickable recommended video overlays that appear near the end of a video.
+          </div>
+        </div>
+        <label class="switch" aria-label="Hide Video End-Screen Cards">
+          <input type="checkbox" data-setting="hideEndScreen" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Hide Comments</div>
+          <div class="setting-desc">
+            Hides the comments section below videos to avoid reading threads during study sessions.
+          </div>
+        </div>
+        <label class="switch" aria-label="Hide Comments">
+          <input type="checkbox" data-setting="hideComments" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">In-Page Focus Panel</h2>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <div class="setting-name">Show Floating Study Panel on YouTube</div>
+          <div class="setting-desc">
+            Displays a small corner panel showing your current session goal and how many minutes you have spent.
+          </div>
+        </div>
+        <label class="switch" aria-label="Show Floating Study Panel">
+          <input type="checkbox" data-setting="showStudyPanel" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card stats-card">
+      <h2 class="section-title">Study Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Today</div>
+          <div class="stat-value" id="stat-today">0 mins</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">This Week (7 Days)</div>
+          <div class="stat-value" id="stat-week">0 mins</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">All-Time Total</div>
+          <div class="stat-value" id="stat-total">0 mins</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" id="reset-defaults" class="secondary-btn">Reset Settings to Defaults</button>
+    </footer>
+  </div>
+
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

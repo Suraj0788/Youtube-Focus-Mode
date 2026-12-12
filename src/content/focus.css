@@ -1,0 +1,55 @@
+/* YouTube Focus Mode - Attribute-driven early hiding rules (runs at document_start) */
+
+/* 1. YouTube Shorts */
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-reel-shelf-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-reel-item-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytm-shorts-lockup-view-model,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytm-shorts-lockup-view-model-v2,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-shorts,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] #shorts-container,
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] ytm-pivot-bar-item-renderer:has(a[href="/shorts"]),
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] yt-tab-shape[tab-title="Shorts"],
+html[data-ytfm-enabled="true"][data-ytfm-hide-shorts="true"] [data-ytfm-hidden="shorts"] {
+  display: none !important;
+}
+
+/* 2. Home Feed */
+html[data-ytfm-enabled="true"][data-ytfm-hide-home="true"][data-ytfm-page="home"] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-home="true"][data-ytfm-page="home"] ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-home="true"][data-ytfm-page="home"] ytm-browse ytm-rich-grid-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-home="true"] [data-ytfm-hidden="home"] {
+  display: none !important;
+}
+
+/* 3. Suggested / Up Next Videos on Watch Pages */
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] ytd-watch-flexy #related,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] ytd-watch-flexy ytd-watch-next-results-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] #related,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] ytd-watch-next-results-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] ytm-single-column-watch-next-results-renderer ytm-item-section-renderer,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] .ytp-fullscreen-grid,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] .ytp-modern-endscreen,
+html[data-ytfm-enabled="true"][data-ytfm-hide-suggested="true"] [data-ytfm-hidden="suggested"] {
+  display: none !important;
+}
+
+/* 4. Video Player End-Screen & Up-Next Overlays */
+html[data-ytfm-enabled="true"][data-ytfm-hide-endscreen="true"] .ytp-endscreen-content,
+html[data-ytfm-enabled="true"][data-ytfm-hide-endscreen="true"] .html5-endscreen,
+html[data-ytfm-enabled="true"][data-ytfm-hide-endscreen="true"] .ytp-ce-element,
+html[data-ytfm-enabled="true"][data-ytfm-hide-endscreen="true"] .ytp-autonav-endscreen-countdown-overlay,
+html[data-ytfm-enabled="true"][data-ytfm-hide-endscreen="true"] .ytp-upnext {
+  display: none !important;
+}
+
+/* 5. Optional: Comments */
+html[data-ytfm-enabled="true"][data-ytfm-hide-comments="true"] #comments,
+html[data-ytfm-enabled="true"][data-ytfm-hide-comments="true"] ytd-comments#comments,
+html[data-ytfm-enabled="true"][data-ytfm-hide-comments="true"] ytm-comments-entry-point-header-renderer {
+  display: none !important;
+}
