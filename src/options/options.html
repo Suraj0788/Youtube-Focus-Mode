@@ -10,10 +10,13 @@
   <div class="page">
     <header class="header">
       <div class="brand">
-        <img src="../../icons/icon48.png" alt="YouTube Focus Mode icon" class="brand-icon" />
+        <div class="icon-tile">
+          <img src="../../icons/icon48.png" alt="YouTube Focus Mode icon" class="brand-icon" />
+        </div>
         <div>
+          <span class="eyebrow">IN-APP BLOCKING &amp; PREFERENCES</span>
           <h1>YouTube Focus Mode Settings</h1>
-          <p>Choose what gets hidden while Study Mode is turned on.</p>
+          <p>Stay on task, not down the feed. Choose what gets hidden in Study Mode.</p>
         </div>
       </div>
       <div class="header-actions">
@@ -22,10 +25,13 @@
     </header>
 
     <section class="card status-banner" id="status-banner">
-      <div>
-        <strong id="study-state-title">Study Mode is currently Off</strong>
+      <div class="banner-copy">
+        <div class="banner-title-row">
+          <strong id="study-state-title">Study Mode is currently Off</strong>
+          <span class="state-pill" id="study-state-pill">Off</span>
+        </div>
         <p class="muted" id="study-state-desc">
-          Changes apply immediately to all YouTube tabs whenever Study Mode is active.
+          Changes apply immediately to all open YouTube tabs whenever Study Mode is active.
         </p>
       </div>
       <label class="switch" aria-label="Toggle Study Mode">
@@ -35,104 +41,168 @@
     </section>
 
     <section class="card">
-      <h2 class="section-title">What Gets Hidden</h2>
-
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Hide YouTube Shorts</div>
-          <div class="setting-desc">
-            Hides Shorts shelves, Shorts search results, the sidebar Shorts link, channel Shorts tabs, and blocks /shorts/ pages.
-          </div>
-        </div>
-        <label class="switch" aria-label="Hide YouTube Shorts">
-          <input type="checkbox" data-setting="hideShorts" />
-          <span class="slider"></span>
-        </label>
+      <div class="card-head">
+        <h2 class="section-title">What Gets Hidden</h2>
+        <span class="card-hint">Applied on YouTube when Study Mode is On</span>
       </div>
 
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Hide Home Feed</div>
-          <div class="setting-desc">
-            Replaces the algorithmic YouTube Home feed with a calm Focus card so you can use the search bar intentionally.
+      <div class="setting-list">
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon coral" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Hide YouTube Shorts</div>
+              <div class="setting-desc">
+                Hides Shorts shelves, Shorts search results, the sidebar Shorts link, channel Shorts tabs, and blocks /shorts/ pages.
+              </div>
+            </div>
           </div>
-        </div>
-        <label class="switch" aria-label="Hide Home Feed">
-          <input type="checkbox" data-setting="hideHomeFeed" />
-          <span class="slider"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="hideShorts" />
+            <span class="slider"></span>
+          </span>
         </label>
-      </div>
 
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Hide Suggested Videos</div>
-          <div class="setting-desc">
-            Hides the "Up Next" and related video sidebar while watching, while keeping lecture playlists and chapters usable.
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon indigo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Hide Home Feed</div>
+              <div class="setting-desc">
+                Replaces the algorithmic YouTube Home feed with a calm Focus card so you can use the search bar intentionally.
+              </div>
+            </div>
           </div>
-        </div>
-        <label class="switch" aria-label="Hide Suggested Videos">
-          <input type="checkbox" data-setting="hideSuggested" />
-          <span class="slider"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="hideHomeFeed" />
+            <span class="slider"></span>
+          </span>
         </label>
-      </div>
 
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Hide Video End-Screen Cards</div>
-          <div class="setting-desc">
-            Hides clickable recommended video overlays that appear near the end of a video.
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon teal" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="15" y1="4" x2="15" y2="20"></line>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Hide Suggested Videos</div>
+              <div class="setting-desc">
+                Hides the "Up Next" and related video sidebar while watching, while keeping lecture playlists and chapters usable.
+              </div>
+            </div>
           </div>
-        </div>
-        <label class="switch" aria-label="Hide Video End-Screen Cards">
-          <input type="checkbox" data-setting="hideEndScreen" />
-          <span class="slider"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="hideSuggested" />
+            <span class="slider"></span>
+          </span>
         </label>
-      </div>
 
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Hide Comments</div>
-          <div class="setting-desc">
-            Hides the comments section below videos to avoid reading threads during study sessions.
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon coral" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Hide Video End-Screen Cards</div>
+              <div class="setting-desc">
+                Hides clickable recommended video overlays that appear near the end of a video.
+              </div>
+            </div>
           </div>
-        </div>
-        <label class="switch" aria-label="Hide Comments">
-          <input type="checkbox" data-setting="hideComments" />
-          <span class="slider"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="hideEndScreen" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon indigo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Hide Comments</div>
+              <div class="setting-desc">
+                Hides the comments section below videos to avoid reading threads during study sessions.
+              </div>
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="hideComments" />
+            <span class="slider"></span>
+          </span>
         </label>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="section-title">In-Page Focus Panel</h2>
+      <div class="card-head">
+        <h2 class="section-title">In-Page Focus Panel</h2>
+      </div>
 
-      <div class="setting-row">
-        <div class="setting-copy">
-          <div class="setting-name">Show Floating Study Panel on YouTube</div>
-          <div class="setting-desc">
-            Displays a small corner panel showing your current session goal and how many minutes you have spent.
+      <div class="setting-list">
+        <label class="setting-row">
+          <div class="row-left">
+            <span class="row-icon teal" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div class="setting-copy">
+              <div class="setting-name">Show Floating Study Panel on YouTube</div>
+              <div class="setting-desc">
+                Displays a small corner panel showing your current session goal and how many minutes you have spent.
+              </div>
+            </div>
           </div>
-        </div>
-        <label class="switch" aria-label="Show Floating Study Panel">
-          <input type="checkbox" data-setting="showStudyPanel" />
-          <span class="slider"></span>
+          <span class="switch">
+            <input type="checkbox" data-setting="showStudyPanel" />
+            <span class="slider"></span>
+          </span>
         </label>
       </div>
     </section>
 
     <section class="card stats-card">
-      <h2 class="section-title">Study Summary</h2>
+      <div class="card-head">
+        <h2 class="section-title">Study Summary</h2>
+        <span class="summary-pill">Last 7 Days</span>
+      </div>
+
+      <div class="chart-box" id="weekly-chart" aria-label="Last 7 days study time chart"></div>
+
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-label">Today</div>
+          <div class="stat-label"><span class="stat-dot coral"></span>Today</div>
           <div class="stat-value" id="stat-today">0 mins</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">This Week (7 Days)</div>
+          <div class="stat-label"><span class="stat-dot indigo"></span>This Week (7 Days)</div>
           <div class="stat-value" id="stat-week">0 mins</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">All-Time Total</div>
+          <div class="stat-label"><span class="stat-dot teal"></span>All-Time Total</div>
           <div class="stat-value" id="stat-total">0 mins</div>
         </div>
       </div>

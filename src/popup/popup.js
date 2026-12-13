@@ -3,10 +3,13 @@
 
   var Storage = window.YTFocusStorage;
 
+  var topbar = document.getElementById('topbar');
+  var headerSubtitle = document.getElementById('header-subtitle');
   var toggleCard = document.getElementById('toggle-card');
   var statusLabel = document.getElementById('status-label');
   var statusDesc = document.getElementById('status-desc');
   var studyToggle = document.getElementById('study-toggle');
+  var ringProgress = document.getElementById('ring-progress');
   var goalInput = document.getElementById('goal-input');
   var goalSaveStatus = document.getElementById('goal-save-status');
   var timerDisplay = document.getElementById('timer-display');
@@ -38,13 +41,24 @@
   function renderToggle() {
     var on = Boolean(currentState.session.isStudying);
     studyToggle.checked = on;
+    var ringWrap = ringProgress && ringProgress.closest('.ring-wrap');
     if (on) {
+      topbar.classList.add('active');
       toggleCard.classList.add('active');
-      statusLabel.textContent = 'Study Mode On';
+      if (ringWrap) {
+        ringWrap.classList.add('active');
+      }
+      headerSubtitle.textContent = 'Study Mode Active';
+      statusLabel.textContent = 'Focused';
       statusDesc.textContent = 'Distractions are hidden on YouTube.';
     } else {
+      topbar.classList.remove('active');
       toggleCard.classList.remove('active');
-      statusLabel.textContent = 'Study Mode Off';
+      if (ringWrap) {
+        ringWrap.classList.remove('active');
+      }
+      headerSubtitle.textContent = 'Study Mode Off';
+      statusLabel.textContent = 'Off';
       statusDesc.textContent = 'Turn on when you are ready to study.';
     }
   }
@@ -54,24 +68,45 @@
     var mins = Storage.getMinutesSpent(elapsedMs);
     timerDisplay.textContent = Storage.formatDuration(elapsedMs);
     minutesSpentEl.textContent = mins === 1 ? '1 min spent' : mins + ' mins spent';
+
+    if (ringProgress) {
+      var circumference = 2 * Math.PI * 50;
+      var secondsInMinute = (elapsedMs / 1000) % 60;
+      var fraction = elapsedMs === 0 ? 0 : (secondsInMinute === 0 ? 1 : secondsInMinute / 60);
+      ringProgress.style.strokeDasharray = circumference.toFixed(2);
+      ringProgress.style.strokeDashoffset = (circumference * (1 - fraction)).toFixed(2);
+    }
   }
 
   function renderRules() {
     var s = currentState.settings;
     var items = [
-      { label: 'Shorts', on: s.hideShorts },
-      { label: 'Home Feed', on: s.hideHomeFeed },
-      { label: 'Suggested Videos', on: s.hideSuggested },
-      { label: 'End Screens', on: s.hideEndScreen },
-      { label: 'Comments', on: s.hideComments }
+      { label: 'YouTube Shorts', on: s.hideShorts, tone: 'coral' },
+      { label: 'Home Feed', on: s.hideHomeFeed, tone: 'indigo' },
+      { label: 'Suggested Videos', on: s.hideSuggested, tone: 'teal' },
+      { label: 'End Screens', on: s.hideEndScreen, tone: 'coral' },
+      { label: 'Comments', on: s.hideComments, tone: 'indigo' }
     ];
 
     activeRulesEl.innerHTML = '';
     for (var i = 0; i < items.length; i++) {
-      var chip = document.createElement('span');
-      chip.className = items[i].on ? 'chip' : 'chip off';
-      chip.textContent = (items[i].on ? 'Hide ' : 'Show ') + items[i].label;
-      activeRulesEl.appendChild(chip);
+      var row = document.createElement('div');
+      row.className = items[i].on ? 'rule-row' : 'rule-row off';
+
+      var left = document.createElement('span');
+      left.className = 'rule-left';
+      var dot = document.createElement('span');
+      dot.className = 'rule-dot ' + items[i].tone;
+      left.appendChild(dot);
+      left.appendChild(document.createTextNode(items[i].label));
+
+      var stateText = document.createElement('span');
+      stateText.className = 'rule-state';
+      stateText.textContent = items[i].on ? 'Hidden' : 'Visible';
+
+      row.appendChild(left);
+      row.appendChild(stateText);
+      activeRulesEl.appendChild(row);
     }
   }
 

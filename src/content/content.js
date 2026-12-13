@@ -146,24 +146,27 @@
       host = document.createElement('div');
       host.id = HOST_IDS.PANEL;
       host.style.cssText =
-        'position:fixed;bottom:18px;right:18px;z-index:2147483640;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;';
+        'position:fixed;bottom:18px;right:18px;z-index:2147483640;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;';
       var shadow = host.attachShadow({ mode: 'open' });
       shadow.innerHTML =
         '<style>' +
         '*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}' +
-        '.card{background:rgba(15,23,42,0.94);color:#F8FAFC;border:1px solid rgba(148,163,184,0.22);border-radius:14px;padding:12px 14px;min-width:225px;max-width:290px;box-shadow:0 12px 30px rgba(0,0,0,0.38);backdrop-filter:blur(10px);}' +
-        '.card.min{min-width:auto;padding:8px 12px;border-radius:999px;cursor:pointer;}' +
-        '.top{display:flex;align-items:center;justify-content:space-between;gap:10px;}' +
-        '.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#6EE7B7;letter-spacing:0.01em;}' +
-        '.dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981;}' +
-        '.btn{background:transparent;border:none;color:#94A3B8;cursor:pointer;font-size:15px;line-height:1;padding:2px 6px;border-radius:6px;}' +
-        '.btn:hover{background:rgba(255,255,255,0.1);color:#F8FAFC;}' +
-        '.goal{margin-top:8px;font-size:13px;line-height:1.35;color:#E2E8F0;word-break:break-word;}' +
-        '.goal.empty{color:#94A3B8;font-style:italic;}' +
-        '.timer-row{margin-top:9px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);display:flex;align-items:baseline;justify-content:space-between;gap:8px;}' +
-        '.mins{font-size:12px;color:#94A3B8;font-weight:500;}' +
-        '.clock{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#F8FAFC;}' +
-        '.min-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#F8FAFC;font-variant-numeric:tabular-nums;}' +
+        '.card{background:#FFFFFF;color:#1E242B;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;min-width:236px;max-width:300px;box-shadow:0 12px 32px rgba(15,23,42,0.16);}' +
+        '.card.min{min-width:auto;padding:8px 13px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(15,23,42,0.14);}' +
+        '.top{background:#5D6F95;color:#FFFFFF;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}' +
+        '.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#FFFFFF;letter-spacing:0.01em;}' +
+        '.dot{width:8px;height:8px;border-radius:50%;background:#E07A5F;box-shadow:0 0 0 3px rgba(224,122,95,0.28);flex-shrink:0;}' +
+        '.btn{background:rgba(255,255,255,0.16);border:none;color:#FFFFFF;cursor:pointer;font-size:14px;font-weight:700;line-height:1;padding:3px 7px;border-radius:7px;}' +
+        '.btn:hover{background:rgba(255,255,255,0.28);}' +
+        '.body{padding:11px 13px;}' +
+        '.goal{font-size:12.5px;line-height:1.4;color:#1E242B;font-weight:600;word-break:break-word;}' +
+        '.goal.empty{color:#64748B;font-weight:400;font-style:italic;}' +
+        '.timer-row{margin-top:9px;padding-top:8px;border-top:1px solid #EDF1F7;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}' +
+        '.mins{font-size:11.5px;color:#64748B;font-weight:600;}' +
+        '.clock{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:#1E242B;}' +
+        '.min-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#1E242B;font-variant-numeric:tabular-nums;}' +
+        '.min-btn{background:#F1F5F9;border:none;color:#64748B;cursor:pointer;font-size:13px;font-weight:700;line-height:1;padding:2px 6px;border-radius:999px;}' +
+        '.min-btn:hover{background:#E2E8F0;color:#1E242B;}' +
         '</style>' +
         '<div class="card" id="card">' +
         '  <div id="full-view">' +
@@ -171,16 +174,18 @@
         '      <span class="badge"><span class="dot"></span>Study Mode</span>' +
         '      <button class="btn" id="toggle-min" title="Minimize panel" aria-label="Minimize panel">&minus;</button>' +
         '    </div>' +
-        '    <div class="goal" id="goal-text"></div>' +
-        '    <div class="timer-row">' +
-        '      <span class="mins" id="mins-text">0 mins spent</span>' +
-        '      <span class="clock" id="clock-text">00:00</span>' +
+        '    <div class="body">' +
+        '      <div class="goal" id="goal-text"></div>' +
+        '      <div class="timer-row">' +
+        '        <span class="mins" id="mins-text">0 mins spent</span>' +
+        '        <span class="clock" id="clock-text">00:00</span>' +
+        '      </div>' +
         '    </div>' +
         '  </div>' +
         '  <div id="min-view" class="min-row" style="display:none;">' +
         '    <span class="dot"></span>' +
         '    <span id="min-clock">00:00</span>' +
-        '    <button class="btn" id="toggle-exp" title="Expand panel" aria-label="Expand panel">+</button>' +
+        '    <button class="min-btn" id="toggle-exp" title="Expand panel" aria-label="Expand panel">+</button>' +
         '  </div>' +
         '</div>';
 
@@ -303,18 +308,18 @@
       shadow.innerHTML =
         '<style>' +
         '*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}' +
-        '.wrap{max-width:540px;margin:24px auto;padding:28px;border-radius:18px;background:rgba(15,23,42,0.92);color:#F8FAFC;border:1px solid rgba(148,163,184,0.22);box-shadow:0 16px 40px rgba(0,0,0,0.28);text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}' +
-        '.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,0.16);color:#6EE7B7;font-size:12px;font-weight:600;margin-bottom:14px;}' +
-        '.dot{width:8px;height:8px;border-radius:50%;background:#10B981;}' +
-        'h2{font-size:22px;font-weight:700;margin-bottom:10px;color:#F8FAFC;}' +
-        'p{font-size:14px;line-height:1.55;color:#CBD5E1;margin-bottom:18px;}' +
-        '.meta{background:rgba(255,255,255,0.06);border-radius:12px;padding:12px 16px;font-size:13px;color:#E2E8F0;display:flex;flex-direction:column;gap:4px;}' +
-        '.strong{font-weight:600;color:#FFFFFF;}' +
+        '.wrap{max-width:540px;margin:24px auto;padding:30px 28px;border-radius:18px;background:#FFFFFF;color:#1E242B;border:1.5px dashed rgba(224,122,95,0.48);box-shadow:0 16px 40px rgba(15,23,42,0.08);text-align:center;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;}' +
+        '.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(224,122,95,0.12);color:#C85A3F;font-size:11.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px;}' +
+        '.dot{width:7px;height:7px;border-radius:50%;background:#E07A5F;}' +
+        'h2{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-bottom:9px;color:#1E242B;}' +
+        'p{font-size:14px;line-height:1.55;color:#64748B;margin-bottom:18px;}' +
+        '.meta{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 16px;font-size:13px;color:#475569;display:flex;flex-direction:column;gap:4px;}' +
+        '.strong{font-weight:700;color:#1E242B;}' +
         '</style>' +
         '<div class="wrap">' +
-        '  <div class="pill"><span class="dot"></span>Study Mode Active</div>' +
-        '  <h2>Home Feed Hidden</h2>' +
-        '  <p>Distracting recommendations and Shorts are hidden so you can stay on track. Use the search bar above to look up your lecture or topic.</p>' +
+        '  <div class="pill"><span class="dot"></span>Home Feed Hidden</div>' +
+        '  <h2>Stay on Task, Not Down the Feed</h2>' +
+        '  <p>Algorithmic recommendations and Shorts are hidden while Study Mode is on. Use the search bar above to look up your lecture or topic.</p>' +
         '  <div class="meta">' +
         '    <div id="banner-goal"></div>' +
         '    <div id="banner-time"></div>' +
@@ -365,25 +370,25 @@
       host = document.createElement('div');
       host.id = HOST_IDS.SHORTS_OVERLAY;
       host.style.cssText =
-        'position:fixed;inset:56px 0 0 0;z-index:2147483630;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.96);padding:24px;';
+        'position:fixed;inset:56px 0 0 0;z-index:2147483630;display:flex;align-items:center;justify-content:center;background:rgba(245,247,250,0.94);backdrop-filter:blur(8px);padding:24px;';
       var shadow = host.attachShadow({ mode: 'open' });
       shadow.innerHTML =
         '<style>' +
         '*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}' +
-        '.box{max-width:440px;width:100%;background:#1E293B;color:#F8FAFC;border:1px solid rgba(148,163,184,0.25);border-radius:18px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}' +
-        '.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.18);color:#6EE7B7;font-size:12px;font-weight:600;margin-bottom:12px;}' +
-        'h2{font-size:21px;font-weight:700;margin-bottom:10px;}' +
-        'p{font-size:14px;line-height:1.5;color:#CBD5E1;margin-bottom:20px;}' +
+        '.box{max-width:440px;width:100%;background:#FFFFFF;color:#1E242B;border:1.5px dashed rgba(224,122,95,0.5);border-radius:20px;padding:30px 28px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,0.12);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;}' +
+        '.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(224,122,95,0.12);color:#C85A3F;font-size:11.5px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px;}' +
+        'h2{font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;color:#1E242B;}' +
+        'p{font-size:14px;line-height:1.5;color:#64748B;margin-bottom:20px;}' +
         '.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}' +
-        'button{border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;}' +
-        '.primary{background:#10B981;color:#052E16;}' +
-        '.primary:hover{background:#34D399;}' +
-        '.secondary{background:#334155;color:#F8FAFC;}' +
-        '.secondary:hover{background:#475569;}' +
+        'button{border:none;border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;transition:background 0.15s,border-color 0.15s;}' +
+        '.primary{background:#5D6F95;color:#FFFFFF;}' +
+        '.primary:hover{background:#4F6084;}' +
+        '.secondary{background:#F8FAFC;color:#1E242B;border:1px solid #E2E8F0;}' +
+        '.secondary:hover{background:#EDF1F7;}' +
         '</style>' +
         '<div class="box">' +
-        '  <span class="tag">Study Mode</span>' +
-        '  <h2>Shorts Are Blocked</h2>' +
+        '  <span class="tag">Shorts Hidden</span>' +
+        '  <h2>Shorts Are Blocked in Study Mode</h2>' +
         '  <p>YouTube Shorts are hidden while Study Mode is on so you can stay focused on your goal.</p>' +
         '  <div class="actions">' +
         '    <button class="primary" id="go-home">Go to Search / Home</button>' +

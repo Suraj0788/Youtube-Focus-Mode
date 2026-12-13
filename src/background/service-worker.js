@@ -29,7 +29,7 @@ importScripts('../shared/storage.js');
       var mins = Storage.getMinutesSpent(elapsedMs);
       var badgeText = mins > 0 ? (mins >= 1000 ? '999+' : mins + 'm') : 'ON';
       chrome.action.setBadgeText({ text: badgeText });
-      chrome.action.setBadgeBackgroundColor({ color: '#10B981' });
+      chrome.action.setBadgeBackgroundColor({ color: '#E07A5F' });
       if (chrome.action.setBadgeTextColor) {
         chrome.action.setBadgeTextColor({ color: '#FFFFFF' });
       }
